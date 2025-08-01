@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Extrator com Palavras Fixas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #550404;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 1.1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      background-color: #520415;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #47030e;
+    }
+    #resultado {
+      margin-top: 2rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 5px;
+      min-height: 100px;
+    }
+    ul {
+      list-style: inside disc;
+      padding-left: 1rem;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Extrator com Palavras Fixas</h1>
+
+  <textarea id="texto" placeholder="Digite ou cole o texto aqui..."></textarea>
+  <button onclick="extrairPalavras()">Extrair Palavras</button>
+
+  <div id="resultado">
+    <h2>Palavras Encontradas:</h2>
+    <ul id="lista-palavras"></ul>
+  </div>
+
+  <script>
+    // Defina aqui as palavras que quer extrair (em minúsculo para facilitar)
+    const palavrasFixas = ['jhenifer', 'teste', 'programação', 'usuário', 'palavra'];
+
+    function extrairPalavras() {
+      const texto = document.getElementById('texto').value.toLowerCase();
+
+      // Extrair todas as palavras do texto
+      const todasPalavras = texto.match(/\b[\wÀ-ÿ]+\b/g) || [];
+
+      const lista = document.getElementById('lista-palavras');
+      lista.innerHTML = '';
+
+      if (todasPalavras.length === 0) {
+        lista.innerHTML = '<li>Nenhuma palavra encontrada no texto.</li>';
+        return;
+      }
+
+      // Criar um Set para facilitar a busca rápida
+      const palavrasNoTexto = new Set(todasPalavras);
+
+      // Filtrar só as palavras que estão no texto e na lista fixa
+      const palavrasEncontradas = palavrasFixas.filter(p => palavrasNoTexto.has(p));
+
+      if (palavrasEncontradas.length === 0) {
+        lista.innerHTML = '<li>Nenhuma das palavras fixas foi encontrada no texto.</li>';
+        return;
+      }
+
+      // Mostrar as palavras encontradas
+      for (const palavra of palavrasEncontradas) {
+        const li = document.createElement('li');
+        li.textContent = palavra;
+        lista.appendChild(li);
+      }
+    }
+  </script>
+
+</body>
+</html>
